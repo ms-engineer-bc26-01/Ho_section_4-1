@@ -1,5 +1,18 @@
 version: "3"
+
 services:
+
+  db:
+    image: postgres:15
+    container_name: section4-db
+    restart: always
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: kakeibo
+    ports:
+      - "5432:5432"
+
   app:
     build: ./api
     container_name: section4-api
@@ -8,4 +21,6 @@ services:
     volumes:
       - ./api:/usr/src/app
       - /usr/src/app/node_modules
+    depends_on:
+      - db
     command: npm run dev
